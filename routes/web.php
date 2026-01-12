@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/post/create', [MainController::class, 'createPost'])->name('posts.create');
+    Route::post('/post/create', [MainController::class, 'storePost'])->name('posts.store');
     Route::get('/post/delete/{id}', [MainController::class, 'deletePost'])->name('posts.delete');
 });
 
