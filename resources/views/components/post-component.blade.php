@@ -1,0 +1,26 @@
+<div class="mt-3">
+    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="p-6 bg-white border-b border-gray-200">
+
+                <div class="flex justify-between">
+                    <div>
+                        <span class="text-gray-500 me-3">Autor:</span>
+                        <span class="text-blue-600">{{ $post->user->name }}</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-500 me-3">Data:</span>
+                        <span>{{ $post->created_at }}</span>
+                    </div>
+
+                </div>
+
+                <div class="mt-3 ps-5">
+                    <h3 class="text-xl font-bold">{{ $post->title }}</h3>
+                    <p class="mt-3">{{ $post->content }}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
