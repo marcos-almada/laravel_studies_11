@@ -8,13 +8,27 @@
     <div class="py-10">
 
         {{-- create post --}}
-        @can('post.create')
-            <div class="max-w-7xl mx-auto px-8 mb-6">
-                <a href="{{ route('posts.create') }}" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
-                    Create Post
-                </a>
+        @empty($posts->count())
+            <div class="max-w-7xl mx-auto px-8 mb-6 text-center">
+                <p class="text-gray-400 mb-5">No posts found.</p>
+                @can('post.create')
+                    <div class="max-w-7xl mx-auto px-8 mb-6">
+                        <a href="{{ route('posts.create') }}" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
+                            Create Post
+                        </a>
+                    </div>
+                @endcan
             </div>
-        @endcan
+        @else
+            @can('post.create')
+                <div class="max-w-7xl mx-auto px-8 mb-6">
+                    <a href="{{ route('posts.create') }}" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
+                        Create Post
+                    </a>
+                </div>
+            @endcan
+        @endempty
+
 
         @foreach ($posts as $post)
 

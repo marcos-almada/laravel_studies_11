@@ -42,7 +42,9 @@ class MainController extends Controller
             abort(403, 'Você não tem permissão para deletar este post.');
         }
 
-        echo 'deletar post...';
+        // deletar o post
+        $post->delete();
 
+        return redirect()->route('dashboard');
     }
 }
