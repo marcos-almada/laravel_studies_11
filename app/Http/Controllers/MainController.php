@@ -28,20 +28,21 @@ class MainController extends Controller
             abort(403, 'Você não tem permissão para criar um post.');
         }
 
-        echo 'verificando permissão para criar post...';
+        echo 'criar post...';
 
     }
 
-    public function deletePost(Request $request, Post $post)
+    public function deletePost($id)
     {
+        $post = Post::find($id);
         // gate
 
 
-        if (Gate::denies('post.delete')) {
+        if (Gate::denies('post.delete', $post)) {
             abort(403, 'Você não tem permissão para deletar este post.');
         }
 
-        echo 'verificando permissão para deletar post...';
+        echo 'deletar post...';
 
     }
 }

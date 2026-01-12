@@ -27,7 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/post/create', [MainController::class, 'createPost'])->name('posts.create');
-    Route::get('/post/delete', [MainController::class, 'deletePost'])->name('posts.delete');
+    Route::get('/post/delete/{id}', [MainController::class, 'deletePost'])->name('posts.delete');
 });
 
 require __DIR__.'/auth.php';

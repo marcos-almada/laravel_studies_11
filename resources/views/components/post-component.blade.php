@@ -23,7 +23,7 @@
                 <div class="mt-3 ps-5 text-end">
                     {{-- post delete --}}
                     @can('post.delete', $post)
-                        <a href="{{ route('posts.delete') }}" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                        <a href="{{ route('posts.delete',['id' => $post->id]) }}" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
                             Delete
                         </a>
                     @endcan
