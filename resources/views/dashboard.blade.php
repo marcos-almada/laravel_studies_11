@@ -10,7 +10,7 @@
         {{-- create post --}}
         @can('post.create')
             <div class="max-w-7xl mx-auto px-8 mb-6">
-                <a href="#" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
+                <a href="{{ route('posts.create') }}" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                     Create Post
                 </a>
             </div>
